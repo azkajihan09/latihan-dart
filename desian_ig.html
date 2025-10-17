@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desain Instagram - Statistik Perkara Pengadilan Agama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .instagram-post {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 100%;
+            max-width: 600px;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 100px rgba(102, 126, 234, 0.5);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+
+        .instagram-post::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+
+        .stat-card {
+            animation: slideIn 0.5s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .icon-circle {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .total-number {
+            background: linear-gradient(135deg, #fff, #f0f0f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="instagram-post">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 right-0 w-40 h-40 bg-white opacity-10 rounded-full -mr-20 -mt-20"></div>
+        <div class="absolute bottom-0 left-0 w-60 h-60 bg-white opacity-10 rounded-full -ml-30 -mb-30"></div>
+
+        <!-- Header -->
+        <header class="p-6 relative z-10">
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="icon-circle w-12 h-12 rounded-full flex items-center justify-center border-2 border-white">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <div class="icon-circle w-12 h-12 rounded-full flex items-center justify-center border-2 border-white">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+            </div>
+            <h1 class="font-poppins text-3xl font-bold text-white mb-2 tracking-tight">📊 LAPORAN PERKARA</h1>
+            <div class="glass-card inline-block px-4 py-2">
+                <p class="text-xs text-white font-semibold">PERIODE JANUARI - DESEMBER 2025</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow relative flex items-center justify-center z-10">
+            <div class="absolute w-full h-full p-6">
+                <div class="relative w-full h-full">
+                    <!-- Chart Canvas -->
+                    <canvas id="caseChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Data in Center -->
+            <div class="text-center z-20 glass-card px-8 py-6">
+                <p class="text-sm text-white font-semibold mb-2">✨ Total Perkara</p>
+                <p class="font-poppins text-6xl font-extrabold total-number mb-2">1.234</p>
+                <p class="text-sm text-white font-semibold">Diterima</p>
+            </div>
+
+            <!-- Callouts / Details -->
+            <div class="absolute top-6 left-6 text-left z-30 stat-card glass-card p-3 max-w-[160px]">
+                <div class="flex items-center mb-1">
+                    <span class="text-2xl mr-2">💔</span>
+                    <h3 class="font-montserrat text-base font-bold text-white">60%</h3>
+                </div>
+                <p class="text-xs text-white font-semibold">Perceraian</p>
+                <p class="text-xs text-white opacity-80">(750 Perkara)</p>
+            </div>
+
+            <div class="absolute top-6 right-6 text-right z-30 stat-card glass-card p-3 max-w-[160px]">
+                <div class="flex items-center justify-end mb-1">
+                    <h3 class="font-montserrat text-base font-bold text-white">12%</h3>
+                    <span class="text-2xl ml-2">👨‍👩‍👧</span>
+                </div>
+                <p class="text-xs text-white font-semibold">Hak Asuh Anak</p>
+                <p class="text-xs text-white opacity-80">(150 Perkara)</p>
+            </div>
+
+            <div class="absolute bottom-6 left-6 text-left z-30 stat-card glass-card p-3 max-w-[160px]">
+                <div class="flex items-center mb-1">
+                    <span class="text-2xl mr-2">💰</span>
+                    <h3 class="font-montserrat text-base font-bold text-white">10%</h3>
+                </div>
+                <p class="text-xs text-white font-semibold">Harta Bersama</p>
+                <p class="text-xs text-white opacity-80">(120 Perkara)</p>
+            </div>
+
+            <div class="absolute bottom-6 right-6 text-right z-30 stat-card glass-card p-3 max-w-[160px]">
+                <div class="flex items-center justify-end mb-1">
+                    <h3 class="font-montserrat text-base font-bold text-white">18%</h3>
+                    <span class="text-2xl ml-2">📋</span>
+                </div>
+                <p class="text-xs text-white font-semibold">Lainnya</p>
+                <p class="text-xs text-white opacity-80">(214 Perkara)</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="p-6 text-center relative z-10">
+            <div class="glass-card px-6 py-4 inline-block">
+                <h2 class="font-bold text-white text-lg mb-1">⚖️ Pengadilan Agama Kota Fiksi</h2>
+                <p class="text-sm text-white font-semibold opacity-90">@pa_kotafiksi</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctx = document.getElementById('caseChart').getContext('2d');
+
+            // Create gradient for chart
+            const gradient1 = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient1.addColorStop(0, 'rgba(255, 107, 107, 0.8)');
+            gradient1.addColorStop(1, 'rgba(255, 107, 107, 0.4)');
+
+            const gradient2 = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient2.addColorStop(0, 'rgba(78, 205, 196, 0.8)');
+            gradient2.addColorStop(1, 'rgba(78, 205, 196, 0.4)');
+
+            const gradient3 = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient3.addColorStop(0, 'rgba(255, 195, 18, 0.8)');
+            gradient3.addColorStop(1, 'rgba(255, 195, 18, 0.4)');
+
+            const gradient4 = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient4.addColorStop(0, 'rgba(255, 255, 255, 0.6)');
+            gradient4.addColorStop(1, 'rgba(255, 255, 255, 0.3)');
+
+            const caseChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Perceraian', 'Hak Asuh Anak', 'Harta Bersama', 'Lainnya'],
+                    datasets: [{
+                        data: [750, 150, 120, 214],
+                        backgroundColor: [
+                            gradient1,
+                            gradient2,
+                            gradient3,
+                            gradient4
+                        ],
+                        borderColor: 'rgba(255, 255, 255, 0.8)',
+                        borderWidth: 4,
+                        hoverOffset: 15,
+                        hoverBorderWidth: 6,
+                        hoverBorderColor: '#ffffff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            enabled: true,
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            padding: 12,
+                            titleFont: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                size: 13
+                            },
+                            borderColor: 'rgba(255, 255, 255, 0.3)',
+                            borderWidth: 1,
+                            displayColors: true,
+                            callbacks: {
+                                label: function (context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    label += context.parsed + ' perkara';
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        animateRotate: true,
+                        animateScale: true,
+                        duration: 2000,
+                        easing: 'easeInOutQuart'
+                    }
+                }
+            });
+
+            // Add staggered animation to stat cards
+            const statCards = document.querySelectorAll('.stat-card');
+            statCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+
+</html>

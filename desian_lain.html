@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desain Instagram - Statistik Perkara Pengadilan Agama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Montserrat:wght@700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        @keyframes pop-in {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+
+            70% {
+                transform: scale(1.1) rotate(10deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient-shift 15s ease infinite;
+        }
+
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .instagram-post {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+            background-size: 200% 200%;
+            animation: gradient-shift 10s ease infinite;
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 4 / 5;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 100px rgba(59, 130, 246, 0.5);
+            display: flex;
+            flex-direction: column;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        .instagram-post::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .instagram-post::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        .petal {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 1.5rem;
+            padding: 0.75rem;
+            font-weight: 600;
+            line-height: 1.2;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            animation: pop-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .petal:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+        }
+
+        .petal::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, rgba(255, 255, 255, 0.5), transparent);
+            border-radius: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: -1;
+        }
+
+        .petal:hover::before {
+            opacity: 1;
+        }
+
+        .petal .number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .petal .label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .glass-badge {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            padding: 0.5rem 1rem;
+            font-weight: 700;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            transition: all 0.3s;
+        }
+
+        .glass-badge:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .center-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            border-radius: 1.5rem;
+            animation: pulse-glow 3s ease-in-out infinite;
+            transition: all 0.3s;
+        }
+
+        .center-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .petal:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .petal:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .petal:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .petal:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .petal:nth-child(6) {
+            animation-delay: 0.5s;
+        }
+
+        .petal:nth-child(7) {
+            animation-delay: 0.6s;
+        }
+
+        .petal:nth-child(8) {
+            animation-delay: 0.7s;
+        }
+
+        .petal:nth-child(9) {
+            animation-delay: 0.8s;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="instagram-post">
+        <!-- Decorative circles -->
+        <div class="absolute top-10 right-10 w-32 h-32 bg-white opacity-10 rounded-full blur-2xl"></div>
+        <div class="absolute bottom-20 left-10 w-40 h-40 bg-cyan-300 opacity-20 rounded-full blur-3xl"></div>
+
+        <!-- Header -->
+        <header class="p-5 flex justify-between items-center relative z-10">
+            <div class="glass-badge text-white text-sm flex items-center gap-2">
+                <span class="text-xl">📊</span>
+                <span>#poken</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <div class="glass-badge text-white text-xs flex items-center gap-1">
+                    <span>✨</span>
+                    <span>BerAKHLAK</span>
+                </div>
+                <div class="glass-badge text-white text-xs flex items-center gap-1">
+                    <span>⚡</span>
+                    <span>BMB</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow p-4 grid grid-cols-3 grid-rows-3 gap-3 relative z-10">
+            <div class="petal" style="background: linear-gradient(135deg, #a5c868 0%, #8fb351 100%);">
+                <span class="number">46</span>
+                <p class="label">📂 Sisa Bulan Lalu</p>
+            </div>
+            <div class="petal" style="background: linear-gradient(135deg, #83d47a 0%, #6ab85f 100%);">
+                <span class="number">19</span>
+                <p class="label">📥 Perkara Diterima</p>
+            </div>
+            <div class="petal" style="background: linear-gradient(135deg, #ffc94a 0%, #f5b235 100%);">
+                <span class="number">1</span>
+                <p class="label">❌ Perkara Dicabut</p>
+            </div>
+            <div class="petal" style="background: linear-gradient(135deg, #63c5ba 0%, #4da89f 100%);">
+                <span class="number">33</span>
+                <p class="label">💼 Sisa Bulan Juni</p>
+            </div>
+            <div class="flex items-center justify-center text-center rounded-2xl center-card">
+                <div class="p-2">
+                    <div class="text-4xl mb-2">⚖️</div>
+                    <h4 class="font-bold text-sm leading-tight mb-1">Keadaan Perkara</h4>
+                    <h2 class="font-montserrat font-extrabold text-xl leading-tight">Bulan Juni</h2>
+                    <h3 class="font-montserrat font-bold text-2xl leading-tight">2025</h3>
+                </div>
+            </div>
+            <div class="petal" style="background: linear-gradient(135deg, #f8a055 0%, #e8883f 100%);">
+                <span class="number">28</span>
+                <p class="label">✅ Dikabulkan</p>
+            </div>
+            <div class="petal" style="background: linear-gradient(135deg, #ab85d3 0%, #9569c2 100%);">
+                <span class="number">2</span>
+                <p class="label">🔗 Digabungkan</p>
+            </div>
+            <div class="petal" style="background: linear-gradient(135deg, #f77e7e 0%, #e66565 100%);">
+                <span class="number">0</span>
+                <p class="label">📋 Lain Diterima</p>
+            </div>
+            <div class="petal" style="background: linear-gradient(135deg, #e57373 0%, #d35a5a 100%);">
+                <span class="number">1</span>
+                <p class="label">⛔ Ditolak</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="p-5 text-center relative z-10">
+            <div class="glass-badge inline-block mb-3">
+                <p class="text-xs text-white">📑 Sumber: Laporan Kroscek dan SIPP PA Kewenangan</p>
+            </div>
+            <div class="flex justify-between items-center px-2">
+                <div class="glass-badge text-xs flex items-center gap-2">
+                    <span>🏛️</span>
+                    <span>LOGO PA</span>
+                </div>
+                <div class="glass-badge text-xs flex items-center gap-2">
+                    <span>🎉</span>
+                    <span>79 TAHUN</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+</body>
+
+</html>

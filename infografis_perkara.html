@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis Statistik Perkara - Pengadilan Agama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&family=Montserrat:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F8F8;
+            color: #333333;
+        }
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .font-montserrat {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="bg-[#0A2647] text-white p-8 rounded-xl shadow-lg mb-8 text-center">
+            <div class="text-sm font-medium tracking-widest">PENGADILAN AGAMA KOTA FIKSI</div>
+            <h1 class="text-4xl md:text-5xl font-bold mt-2">Infografis Statistik Perkara</h1>
+            <p class="text-lg mt-2 text-gray-300">Periode Januari - Desember 2025</p>
+        </header>
+        
+        <main class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="md:col-span-2 lg:col-span-1 bg-white p-6 rounded-xl shadow-md flex flex-col justify-center items-center text-center h-full">
+                <h2 class="text-xl text-gray-600 font-medium">Total Perkara Diterima</h2>
+                <p class="font-montserrat text-7xl font-semibold my-4 text-[#FFB100]">1.234</p>
+                <p class="text-gray-500">Seluruh perkara yang didaftarkan selama periode berjalan.</p>
+            </div>
+
+            <div class="md:col-span-2 lg:col-span-2 bg-white p-6 rounded-xl shadow-md">
+                 <h2 class="text-2xl font-bold mb-4 text-center">Status Penyelesaian Perkara</h2>
+                 <p class="text-center text-gray-500 mb-6">Visualisasi ini menunjukkan status dari total perkara yang ditangani, memberikan gambaran efektivitas penyelesaian di pengadilan.</p>
+                 <div class="chart-container max-w-3xl">
+                     <canvas id="caseStatusChart"></canvas>
+                 </div>
+            </div>
+
+            <div class="col-span-1 md:col-span-2 lg:col-span-3 bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-2xl font-bold text-center mb-2">Komposisi Perkara Dominan</h2>
+                <p class="text-center text-gray-500 max-w-3xl mx-auto mb-6">Diagram berikut memecah jenis-jenis perkara yang paling sering ditangani, dengan perceraian sebagai kategori utama.</p>
+                <div class="flex flex-col lg:flex-row items-center justify-center gap-8">
+                    <div class="chart-container w-full max-w-md">
+                        <canvas id="caseTypesChart"></canvas>
+                    </div>
+                    <div class="w-full lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <span class="text-2xl mr-2">💍</span>
+                            <h3 class="font-montserrat font-semibold text-lg inline-block">Perceraian</h3>
+                            <p class="text-gray-700 text-3xl font-bold mt-1">750 <span class="text-base font-medium">Perkara</span></p>
+                            <p class="text-sm text-gray-500">Cerai Gugat: 500, Cerai Talak: 250</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <span class="text-2xl mr-2">👨‍👩‍👧</span>
+                            <h3 class="font-montserrat font-semibold text-lg inline-block">Hak Asuh Anak</h3>
+                            <p class="text-gray-700 text-3xl font-bold mt-1">150 <span class="text-base font-medium">Perkara</span></p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <span class="text-2xl mr-2">🏡</span>
+                            <h3 class="font-montserrat font-semibold text-lg inline-block">Harta Bersama</h3>
+                            <p class="text-gray-700 text-3xl font-bold mt-1">120 <span class="text-base font-medium">Perkara</span></p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <span class="text-2xl mr-2">📜</span>
+                            <h3 class="font-montserrat font-semibold text-lg inline-block">Waris</h3>
+                            <p class="text-gray-700 text-3xl font-bold mt-1">95 <span class="text-base font-medium">Perkara</span></p>
+                        </div>
+                         <div class="bg-gray-50 p-4 rounded-lg">
+                            <span class="text-2xl mr-2">🔞</span>
+                            <h3 class="font-montserrat font-semibold text-lg inline-block">Dispensasi Kawin</h3>
+                            <p class="text-gray-700 text-3xl font-bold mt-1">70 <span class="text-base font-medium">Perkara</span></p>
+                        </div>
+                         <div class="bg-gray-50 p-4 rounded-lg">
+                            <span class="text-2xl mr-2">➕</span>
+                            <h3 class="font-montserrat font-semibold text-lg inline-block">Lain-lain</h3>
+                            <p class="text-gray-700 text-3xl font-bold mt-1">49 <span class="text-base font-medium">Perkara</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-span-1 md:col-span-2 lg:col-span-3 bg-[#2C7865] text-white p-8 rounded-xl shadow-md flex items-center justify-center text-center">
+                <div class="text-5xl mr-6">💡</div>
+                <div>
+                    <h3 class="text-2xl font-bold">Tahukah Anda?</h3>
+                    <p class="text-lg mt-2">Rata-rata waktu penyelesaian perkara di pengadilan kami dari pendaftaran hingga putus adalah <span class="font-bold text-[#FFB100] text-xl">45 hari kerja</span>.</p>
+                </div>
+            </div>
+
+        </main>
+        
+        <footer class="text-center text-gray-500 mt-12 pb-4">
+            <p>Sumber Data: Sistem Informasi Penelusuran Perkara (SIPP) PA Kota Fiksi.</p>
+            <p class="mt-2">Pengadilan Agama Kota Fiksi | @pa_kotafiksi | www.pa-kotafiksi.go.id</p>
+             <p class="mt-1">Dirilis pada: 17 Oktober 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const sharedTooltipOptions = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                } else {
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const caseTypesCtx = document.getElementById('caseTypesChart').getContext('2d');
+            const caseTypesChart = new Chart(caseTypesCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Perceraian', 'Hak Asuh Anak', 'Harta Bersama', 'Waris', ['Dispensasi', 'Kawin'], 'Lain-lain'],
+                    datasets: [{
+                        label: 'Jumlah Perkara',
+                        data: [750, 150, 120, 95, 70, 49],
+                        backgroundColor: [
+                            '#0A2647', 
+                            '#2C7865', 
+                            '#FFB100', 
+                            '#1B4242',
+                            '#5C8374',
+                            '#9EC8B9'
+                        ],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 3,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    ...sharedTooltipOptions,
+                    plugins: {
+                        ...sharedTooltipOptions.plugins,
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        }
+                    },
+                    cutout: '60%'
+                }
+            });
+
+            const caseStatusCtx = document.getElementById('caseStatusChart').getContext('2d');
+            const caseStatusChart = new Chart(caseStatusCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Diputus', 'Dicabut', 'Ditolak', 'Sisa Perkara'],
+                    datasets: [{
+                        label: 'Jumlah Perkara',
+                        data: [1050, 85, 50, 49],
+                        backgroundColor: ['#2C7865', '#FFB100', '#BF3131', '#7D7C7C'],
+                        borderColor: ['#2C7865', '#FFB100', '#BF3131', '#7D7C7C'],
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    ...sharedTooltipOptions,
+                    plugins: {
+                        ...sharedTooltipOptions.plugins,
+                        legend: {
+                           display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: {
+                                display: true,
+                                drawBorder: false
+                            }
+                        },
+                        y: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
